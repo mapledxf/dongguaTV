@@ -11,8 +11,12 @@ cache_intro_env.json
 cache.db
 cache.db-wal
 cache.db-shm
+title-index.db
+title-index.db-wal
+title-index.db-shm
 *.log
 db.json
+shorts-sites.json
 public/cache
 
 # IDE Config
@@ -39,3 +43,13 @@ android-tv/build_*.txt
 
 .agents/workflows/search-files.md
 .claude/
+
+# 宣传片工程:依赖与渲染产物
+promo/tools/node_modules/
+promo/**/renders/
+promo/**/snapshots/
+promo/**/.hyperframes/frame-packets/
+promo/**/capture-stderr.log
+/promo
+promo/**/.scratch/
+promo/**/qa/

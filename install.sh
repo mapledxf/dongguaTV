@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ========================================
-# 冬瓜TV MAX 一键安装脚本
+# E视界 一键安装脚本
 # 适用于 Ubuntu/Debian/CentOS 系统
 # ========================================
 
@@ -62,21 +62,22 @@ install_nodejs() {
     
     if command -v node &> /dev/null; then
         NODE_VERSION=$(node -v | cut -d'v' -f2 | cut -d'.' -f1)
-        if [ "$NODE_VERSION" -ge 18 ]; then
+        # 18/20 已停止维护(EOL),不再有安全修复;better-sqlite3 也不支持 18
+        if [ "$NODE_VERSION" -ge 22 ]; then
             print_success "Node.js $(node -v) 已安装"
             return
         else
-            print_warning "Node.js 版本过低，需要 v18+，正在升级..."
+            print_warning "Node.js $(node -v) 已停止维护，需要 v22+，正在升级..."
         fi
     fi
-    
-    print_info "正在安装 Node.js v18..."
-    
+
+    print_info "正在安装 Node.js v22..."
+
     if [ "$OS" = "debian" ]; then
-        curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+        curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
         sudo apt-get install -y nodejs
     else
-        curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
+        curl -fsSL https://rpm.nodesource.com/setup_22.x | sudo bash -
         sudo yum install -y nodejs
     fi
     
@@ -120,7 +121,7 @@ install_git() {
 get_user_input() {
     echo ""
     echo "=========================================="
-    echo "        冬瓜TV MAX 配置向导"
+    echo "        E视界 配置向导"
     echo "=========================================="
     echo ""
     
@@ -137,7 +138,7 @@ get_user_input() {
     # TMDB Proxy URL
     echo ""
     print_info "如果您部署在大陆服务器或主要面向大陆用户，请配置 TMDB 反代地址"
-    print_info "反代部署说明：https://github.com/ednovas/dongguaTV#大陆用户配置"
+    print_info "反代部署说明：https://github.com/ednovas/e-show#tmdb-反代"
     read -p "请输入 TMDB 反代地址 (可选，回车跳过): " TMDB_PROXY_URL
     
     # 端口
@@ -209,7 +210,7 @@ download_project() {
     sudo mkdir -p "$INSTALL_DIR"
     sudo chown $USER:$USER "$INSTALL_DIR"
     
-    git clone https://github.com/ednovas/dongguaTV.git "$INSTALL_DIR"
+    git clone https://github.com/ednovas/e-show.git "$INSTALL_DIR"
     print_success "项目下载完成"
 }
 
@@ -226,7 +227,7 @@ configure_env() {
     print_info "正在配置环境变量..."
     
     cat > "$INSTALL_DIR/.env" << EOF
-# 冬瓜TV MAX 配置文件
+# E视界 配置文件
 # 由一键安装脚本自动生成
 
 # TMDb API Key (必填)
@@ -303,7 +304,7 @@ show_complete() {
 main() {
     echo ""
     echo "=========================================="
-    echo "     冬瓜TV MAX 一键安装脚本 v1.1"
+    echo "     E视界 一键安装脚本 v1.1"
     echo "=========================================="
     echo ""
     
